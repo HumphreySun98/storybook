@@ -244,6 +244,9 @@ const ReviewPageContent: FC<{ search: string }> = ({ search }) => {
           storyId: detailStoryIds[nextStoryIndex],
         }),
         hasBaseline: state.hasBaseline ?? false,
+        storyIds: detailStoryIds,
+        storyInfo,
+        collectionIndex: detailLocation.collectionIndex,
       });
     }
   }
