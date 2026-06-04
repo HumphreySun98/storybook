@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState, type FC, type ReactNode } from 'react';
 
-import { Button, IconButton } from 'storybook/internal/components';
+import { Badge, Button, IconButton } from 'storybook/internal/components';
 import { styled } from 'storybook/theming';
 
 import { StorybookIcon } from '@storybook/icons';
@@ -109,6 +109,7 @@ function forceStartPreview(task: PreviewTask): void {
 export interface StoryInfo {
   title: string;
   name: string;
+  isNew?: boolean;
 }
 
 // Column count is driven entirely by container width — 1 column on narrow
@@ -240,6 +241,14 @@ const ActionSlot = styled.div({
   gap: 4,
   flexShrink: 0,
   whiteSpace: 'nowrap',
+  opacity: 0,
+  pointerEvents: 'none',
+  transition: 'opacity 120ms ease',
+  '@media (prefers-reduced-motion: reduce)': { transition: 'none' },
+  '[data-cell]:hover &, [data-cell]:focus-within &': {
+    opacity: 1,
+    pointerEvents: 'auto',
+  },
 });
 
 const ReviewAllCell = styled.div(({ theme }) => ({
@@ -451,9 +460,10 @@ const StoryPreviewCell: FC<{
           <LabelStory>
             <Highlight text={name} query={query} />
           </LabelStory>
+          {info?.isNew ? <Badge status="positive">New</Badge> : null}
         </Label>
         <ActionSlot>
-          {/* <IconButton
+          <IconButton
             variant="ghost"
             size="small"
             padding="small"
@@ -463,7 +473,7 @@ const StoryPreviewCell: FC<{
             <a href={buildStorybookStoryHref(storyId)} target="_blank" rel="noreferrer">
               <StorybookIcon />
             </a>
-          </IconButton> */}
+          </IconButton>
         </ActionSlot>
       </ActionBar>
     </Cell>
